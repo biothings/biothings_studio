@@ -45,5 +45,5 @@ export {
     html2json,
     getVersionAsString,
     lostSources,
-    lostPart,
+    lostPart
 }

@@ -1,16 +1,16 @@
 <template>
-    <div v-if="lost.length && display == 'label'" class="record-loss-label" :title="`${summary} ${previous}: ${named}`">
+    <div v-if="lost.length && display === 'label'" class="record-loss-label" :title="`${summary} ${previous}: ${named}`">
         <i class="orange exclamation triangle icon"></i><b>Record loss</b> in {{ counted }}
     </div>
-    <div v-else-if="lost.length" class="ui orange message record-loss" :class="{ small: display == 'message' }">
+    <div v-else-if="lost.length" class="ui orange message record-loss" :class="{ small: display === 'message' }">
         <div class="header">
             <i class="exclamation triangle icon"></i>Record loss: review this build before releasing it
         </div>
-        <p v-if="display == 'table'">
+        <p v-if="display === 'table'">
             {{ summary }} <router-link :to="'/build/' + previous">{{ previous }}</router-link>:
         </p>
         <p v-else>{{ summary }} {{ previous }}: {{ named }}</p>
-        <table class="ui small very compact collapsing table" v-if="display == 'table'">
+        <table class="ui small very compact collapsing table" v-if="display === 'table'">
             <thead>
                 <tr>
                     <th>Datasource</th>

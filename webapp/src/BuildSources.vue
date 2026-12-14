@@ -42,7 +42,7 @@ export default {
     // the ones of a datasource: itself, or its sub-sources (what the build merges, eg. ncbi_geo's gse_ncbi_geo)
     lostBy: function (src, info) {
       const merged = Object.keys((info && info.stats) || {})
-      return this.lost.filter(source => source.name == src || merged.includes(source.name))
+      return this.lost.filter(source => source.name === src || merged.includes(source.name))
     },
     lostTitle: function (source) {
       const counts = `${this.$filters.currency(source.old, '', 0)} to ${this.$filters.currency(source.new, '', 0)}`
