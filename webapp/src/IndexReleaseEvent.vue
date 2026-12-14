@@ -158,6 +158,8 @@
                                 <div v-else class="ui orange small message">Release note was not found and won't be published.</div>
                             </div>
 
+                            <record-loss :build="build"></record-loss>
+
                         </div>
 
                         <div class="eight wide column">
@@ -196,6 +198,7 @@ import AsyncCommandLauncher from './AsyncCommandLauncher.vue'
 import ReleaseNoteSummary from './ReleaseNoteSummary.vue'
 import BaseReleaseEvent from './BaseReleaseEvent.vue'
 import PublishSummary from './PublishSummary.vue'
+import RecordLoss from './RecordLoss.vue'
 
 export default {
   name: 'index-release-event',
@@ -206,7 +209,7 @@ export default {
   beforeUnmount () {
     $(`.ui.basic.createsnapshot.modal.${this.release.index_name}`).remove()
   },
-  components: { ReleaseNoteSummary, PublishSummary },
+  components: { ReleaseNoteSummary, PublishSummary, RecordLoss },
   data () {
     return {
       snapshot_envs: {},

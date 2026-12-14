@@ -95,7 +95,8 @@ export default {
       running: {}, // command ID => job entry
       poller: null,
       catalogUrl: null, // hub the catalog was loaded from
-      confirming: null // command line waiting for a confirmation (the next line typed answers)
+      confirming: null, // command line waiting for a confirmation (the next line typed answers)
+      asked: [] // what was shown to ask for it
     }
   },
   computed: {
@@ -233,6 +234,13 @@ export default {
       try {
         const body = confirmed ? { cmd: line, confirmed: true } : { cmd: line }
         const response = await axios.post(axios.defaults.baseURL + '/terminal/run', body)
+        // what to know about the command, eg. what the build it releases lost (not sent by older hubs),
+        // unless it was just shown to ask for a confirmation
+        const shown = confirmed ? this.asked : []
+        const warnings = (response.data.result.warnings || []).filter(warning => !shown.some(reason => reason.includes(warning)))
+        if (warnings.length) {
+          this.addEntry('warning', warnings.join('\n'))
+        }
         this.showResponse(response.data.result)
       } catch (err) {
         const data = err.response && err.response.data
@@ -241,6 +249,7 @@ export default {
           this.addEntry('warning', data.confirm.join('\n'))
           this.addEntry('info', 'Run it? Type y to confirm, anything else cancels')
           this.confirming = line
+          this.asked = data.confirm
         } else {
           this.showRequestError(err)
         }

@@ -19,6 +19,7 @@
                             <i class="file outline icon"></i>
                             {{ $filters.currency(build.count, '', 0) }} document{{ build.count &gt; 1 ? "s" : "" }}
                         </div>
+                        <record-loss v-bind:build="build" display="table"></record-loss>
                         <br>
                     </div>
 
@@ -77,6 +78,7 @@ import BuildSources from './BuildSources.vue'
 import BuildStats from './BuildStats.vue'
 import BuildLogs from './BuildLogs.vue'
 import BuildConfig from './BuildConfig.vue'
+import RecordLoss from './RecordLoss.vue'
 import BuildMapping from './BuildMapping.vue'
 import DiffModal from './DiffModal.vue'
 import Loader from './Loader.vue'
@@ -96,6 +98,7 @@ export default {
     BuildStats,
     BuildLogs,
     BuildConfig,
+    RecordLoss,
     Loader,
     LogViewer
   },
