@@ -139,6 +139,7 @@
                                 <span v-if="build.release_note"> as well as the release note associated to this incremental release.</span>
                                 <div v-else class="ui orange small message">Release note was not found and won't be published.</div>
                             </label>
+                            <record-loss :build="build"></record-loss>
                             <br>
                             <br>
 
@@ -186,6 +187,7 @@ import bus from './bus.js'
 import ReleaseNoteSummary from './ReleaseNoteSummary.vue'
 import PublishSummary from './PublishSummary.vue'
 import BaseReleaseEvent from './BaseReleaseEvent.vue'
+import RecordLoss from './RecordLoss.vue'
 
 export default {
   name: 'diff-release-event',
@@ -208,7 +210,7 @@ export default {
   beforeUnmount () {
     $(`.ui.basic.applydiff.modal.${this.release.old.backend}`).remove()
   },
-  components: { ReleaseNoteSummary, PublishSummary },
+  components: { ReleaseNoteSummary, PublishSummary, RecordLoss },
   data () {
     return {
       errors: [],

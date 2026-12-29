@@ -37,6 +37,7 @@
                     {{ $filters.currency(build.count, '', 0) }} document{{ build.count &gt; 1 ? "s" : "" }}
                     <span class="right floated category" v-if="build && build._meta">{{ build._meta.build_version }}</span>
                 </div>
+                <record-loss v-bind:build="build" display="label"></record-loss>
             </div>
             <div class="meta">
                 <span class="left floated category" v-if="build && build.jobs">Build time: {{ $filters.timesofar(buildTime(build.jobs)) }}</span>
@@ -148,6 +149,7 @@ import InspectForm from './InspectForm.vue'
 import BuildLogs from './BuildLogs.vue'
 import BuildStats from './BuildStats.vue'
 import BuildSources from './BuildSources.vue'
+import RecordLoss from './RecordLoss.vue'
 import Loader from './Loader.vue'
 import Actionable from './Actionable.vue'
 
@@ -181,7 +183,7 @@ export default {
     }
   },
   mixins: [BaseBuild, Loader, Actionable],
-  components: { InspectForm, BuildLogs, BuildStats, BuildSources },
+  components: { InspectForm, BuildLogs, BuildStats, BuildSources, RecordLoss },
   computed: {
     build: function () {
       // select build from API call preferably
