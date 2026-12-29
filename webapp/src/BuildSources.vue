@@ -7,10 +7,10 @@
             </tr>
         </thead>
         <tbody v-if="build._meta">
-            <tr v-for="(info,src) in build._meta.src" :key="src + Math.floor(Math.random() * 90 + 10)">
-                <td style="word-break: break-all;">
+            <tr v-for="(info,src) in build._meta.src" :key="src">
+                <td>
                     <a :href="info.url" v-if="info.url">{{src}}</a>
-                    <template v-else>{{src}}</template>
+                    <span style="word-break: break-all;" v-else>{{src}}</span>
                     <span class="ui orange basic mini label lost" v-for="source in lostBy(src, info)" :key="source.name"
                         :title="lostTitle(source)">{{ lostPart(source) }}</span>
                 </td>
@@ -39,10 +39,9 @@ export default {
   },
   methods: {
     lostPart,
-    // the ones of a datasource: itself, or its sub-sources (what the build merges, eg. ncbi_geo's gse_ncbi_geo)
+    // the ones of a datasource: itself, or its sub-sources (eg. entrez's entrez_gene)
     lostBy: function (src, info) {
-      const merged = Object.keys((info && info.stats) || {})
-      return this.lost.filter(source => source.name === src || merged.includes(source.name))
+      return this.lost.filter(source => source.name === src || source.name in (info.stats || {}))
     },
     lostTitle: function (source) {
       const counts = `${this.$filters.currency(source.old, '', 0)} to ${this.$filters.currency(source.new, '', 0)}`

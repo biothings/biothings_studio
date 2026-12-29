@@ -34,26 +34,21 @@
 <script>
 import { lostPart, lostSources } from './utils/utils.js'
 
-// Sources of a build which lost an unusually large part of their documents since its previous build,
-// as the hub found when the build was merged (build.record_loss): a label on the build's card, a table
-// on its page, a message where it's about to be published. Nothing when it didn't lose any, and with
-// hubs which don't check that
+// Sources of a build which lost an unusually large part of their documents since its previous build, if any:
+// a label on the build's card, a table on its page, a message where it's about to be published
 
-// sources named in a sentence, the table has them all
-const MAX_NAMED = 3
+const MAX_NAMED = 3 // sources named in a sentence, the table has them all
 
 export default {
   name: 'record-loss',
   props: {
     build: { type: Object, required: true },
-    // label, table or message
-    display: { type: String, default: 'message' }
+    display: { type: String, default: 'message' } // label, table or message
   },
   computed: {
     lost: function () {
       return lostSources(this.build)
     },
-    // the build it's compared with
     previous: function () {
       return this.build.record_loss.compared_with
     },
@@ -62,12 +57,11 @@ export default {
     },
     // eg. 2 sources lost 10% or more of their documents since build
     summary: function () {
-      // (a part of the documents, as 0.1 for 10%)
       const threshold = +(this.build.record_loss.threshold * 100).toFixed(2)
       const whose = this.lost.length > 1 ? 'their' : 'its'
       return `${this.counted} lost ${threshold}% or more of ${whose} documents since build`
     },
-    // eg. hca -64.7%, iedb -59.4% and 2 more
+    // eg. mondo -57.7%, hpo -20.0%, umls -12.5% and 2 more
     named: function () {
       const named = this.lost.slice(0, MAX_NAMED).map(source => `${source.name} ${lostPart(source)}`).join(', ')
       const more = this.lost.length - MAX_NAMED
